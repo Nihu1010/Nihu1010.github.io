@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Niharika Ahirekar</title>
+<meta name="description" content="Niharika Ahirekar: MS Computer Science (AI) and MBA at RIT. Building AI products by starting with the people who use them.">
+<meta property="og:title" content="Niharika Ahirekar, AI product">
+<meta property="og:description" content="117 interviews across three projects. MS CS (AI) + MBA at RIT. Open to AI product roles from January 2027.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nihu1010.github.io/">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500;600&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident, plain, specific; a PM who shows her receipts.
+   IDEA: a researcher's field notebook of interview index cards.
+   PICTURE: stacked index cards, each project's interviews drawn as tally marks.
+   COLOUR and TYPE: white, ink, ultramarine, cool grey; Spectral headings, Inter body, Caveat for handwriting only.
+   LAYOUT: one reading column, outcomes break out to the right margin like journal figures. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0d0e18);
+  --ink:light-dark(#14110f,#ecebf3);
+  --soft:light-dark(#5a5f6b,#a4a8b8);
+  --line:light-dark(#e3e5ea,#25283a);
+  --blue:light-dark(#1d2bd8,#8b94ff);
+  --card:light-dark(#f4f5f8,#161827);
+  --paper:light-dark(#ffffff,#1b1e30);
+  --rule:light-dark(#c9d3ff,#2f3560);
+  --pink:light-dark(#d23c5c,#ff8aa3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--blue);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:Spectral,Georgia,serif;font-weight:500;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(28px,3.4vw,38px);margin-bottom:20px}
+h3{font-size:24px}
+p{margin:0 0 14px;max-width:66ch}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.band+.band{border-top:1px solid var(--line)}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;padding:12px max(5vw,16px)}
+nav .me{font-family:Spectral,serif;font-size:20px;font-weight:500;color:var(--ink);text-decoration:none;margin-right:auto}
+nav a:not(.me){color:var(--soft);text-decoration:none;font-size:15px;padding:10px 0}
+nav a:not(.me):hover{color:var(--blue)}
+
+/* hero */
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hello{font-family:Caveat,cursive;font-size:30px;color:var(--blue);margin-bottom:6px}
+.lede{font-size:18.5px;color:var(--soft);margin-top:20px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;font-weight:600;font-size:15.5px;text-decoration:none;border:1.5px solid var(--blue)}
+.btn.solid{background:var(--blue);color:var(--bg)}
+.btn.ghost{color:var(--blue)}
+.btn:hover{filter:brightness(1.08)}
+.meta{margin-top:22px;font-size:14.5px;color:var(--soft);display:flex;flex-wrap:wrap;gap:6px 18px}
+.meta a{color:var(--soft)}
+.fig{position:relative;aspect-ratio:1/0.92;min-height:320px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.figcap{font-size:14px;color:var(--soft);margin-top:10px}
+.tally line{stroke:var(--blue);stroke-width:3;stroke-linecap:round}
+.tally .x{stroke:var(--pink)}
+@media (prefers-reduced-motion:no-preference){
+  .deal{animation:deal .7s cubic-bezier(.2,.8,.2,1) both}
+  #cards>g:nth-child(2) .deal{animation-delay:.12s}#cards>g:nth-child(3) .deal{animation-delay:.24s}#cards>g:nth-child(4) .deal{animation-delay:.36s}
+  @keyframes deal{from{opacity:0;transform:translateY(24px)}}
+}
+
+/* about */
+.about .wrap{display:grid;grid-template-columns:180px minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.photo{width:180px;aspect-ratio:1;border-radius:50%;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;font-family:Spectral,serif;font-size:56px;color:var(--blue);overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover}
+
+/* work */
+.case{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:clamp(18px,4vw,52px);padding:30px 0;border-top:1px solid var(--line)}
+.case:first-of-type{border-top:0;padding-top:6px}
+.when{font-size:14px;color:var(--soft);margin:6px 0 12px}
+.heard{font-family:Caveat,cursive;font-size:23px;line-height:1.25;color:var(--blue);margin:0 0 12px;max-width:52ch}
+.side{border-left:2px solid var(--rule);padding-left:18px;align-self:start}
+.stat{margin-bottom:14px}
+.stat b{display:block;font-family:Spectral,serif;font-weight:500;font-size:30px;line-height:1.1;color:var(--ink);white-space:nowrap}
+.stat span{font-size:14px;color:var(--soft)}
+details{margin-top:6px}
+summary{cursor:pointer;color:var(--blue);font-weight:500;min-height:44px;display:flex;align-items:center;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+";display:inline-block;width:1.2em;font-size:20px;transition:transform .2s}
+details[open] summary::before{transform:rotate(45deg)}
+details ul{margin:4px 0 0;padding-left:20px;max-width:64ch}
+details li{margin-bottom:6px}
+.links{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;font-weight:500;margin-top:8px}
+
+/* research */
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.note{background:var(--card);border-radius:6px;padding:22px}
+.note h3{font-size:21px;margin-bottom:6px}
+.note p{font-size:15.5px}
+.tag{display:inline-block;font-size:13px;color:var(--blue);background:var(--bg);border:1px solid var(--rule);border-radius:999px;padding:2px 10px;margin-bottom:12px}
+
+/* education, skills */
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,5vw,64px)}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.list li span{color:var(--soft);font-size:14.5px;white-space:nowrap;text-align:right}
+.list li small{grid-column:1/-1;color:var(--soft);font-size:14.5px}
+.skills{display:grid;gap:18px}
+.skills h3{font-family:Inter,sans-serif;font-size:15px;font-weight:600;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{font-size:14.5px;border:1px solid var(--line);border-radius:999px;padding:5px 12px}
+
+/* contact */
+.contact{background:var(--blue);color:var(--bg)}
+.contact h2{font-size:clamp(34px,5vw,52px)}
+.contact p{color:color-mix(in srgb,var(--bg) 82%,var(--blue));font-size:18px}
+.contact .btn{border-color:var(--bg)}
+.contact .btn.solid{background:var(--bg);color:var(--blue)}
+.contact .btn.ghost{color:var(--bg)}
+.addr{margin-top:18px;font-size:15px}
+footer{padding:22px max(5vw,16px);font-size:14px;color:var(--soft)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+
+@media(max-width:860px){
+  .hero .wrap{grid-template-columns:1fr}
+  .fig{max-width:520px;width:100%}
+  .grid3{grid-template-columns:1fr}
+  .case{grid-template-columns:1fr}
+  .side{display:flex;flex-wrap:wrap;gap:4px 28px}
+}
+@media(max-width:600px){
+  .about .wrap{grid-template-columns:1fr}
+  .photo{width:120px;font-size:40px}
+  .two{grid-template-columns:1fr}
+  nav a:not(.me){font-size:14px}
+}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="me" href="#top">Niharika Ahirekar</a>
+    <a href="#work">Work</a>
+    <a href="#research">Research</a>
+    <a href="#education">Education</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<header class="band hero" id="top">
+  <div class="wrap">
+    <div>
+      <div class="hello">Hi, I'm Nihu.</div>
+      <h1>I build AI products by talking to the people who'll use them first.</h1>
+      <p class="lede">MS Computer Science (AI) student and MBA at RIT, with founding-team startup experience in product and go-to-market. Looking for AI product roles starting January 2027, open to relocating.</p>
+      <div class="btns">
+        <a class="btn solid" href="#work">See my work</a>
+        <a class="btn ghost" href="mailto:YOUR_EMAIL@gmail.com">Email me</a>
+      </div>
+      <div class="meta">
+        <span>Rochester, NY</span>
+        <a href="https://github.com/Nihu1010">GitHub</a>
+        <!-- EDIT: paste your LinkedIn profile URL -->
+        <a href="https://www.linkedin.com/in/YOUR-LINKEDIN">LinkedIn</a>
+      </div>
+    </div>
+    <figure style="margin:0">
+      <div class="fig">
+        <svg viewBox="0 0 520 480" role="img" aria-labelledby="figt">
+          <title id="figt">Four index cards, one per project, with each interview drawn as a tally mark: 65 for SentinelAir, 24 internal and 20 external for the bank rollout, 8 for the outreach agent.</title>
+          <defs>
+            <filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-opacity=".14"/></filter>
+          </defs>
+          <g id="cards"></g>
+        </svg>
+      </div>
+      <figcaption class="figcap">Every mark is a conversation. 117 interviews across three projects shaped what got built.</figcaption>
+    </figure>
+  </div>
+</header>
+
+<section class="band about" aria-labelledby="about-h">
+  <div class="wrap">
+    <!-- EDIT: replace the initials with <img src="photo.jpg" alt="Niharika Ahirekar"> once photo.jpg is in the repo -->
+    <div class="photo" aria-hidden="true">NA</div>
+    <div>
+      <h2 id="about-h">About me</h2>
+      <p>I grew up in Dubai, studied computer science at NIT Surat, and moved to New York for grad school. Halfway through my MS in Computer Science at RIT, I paused to complete an MBA, because I kept noticing that the hard part of good technology isn't the model. It's knowing which problem is worth solving.</p>
+      <p>That's why my work starts with interviews. At a cleanroom-monitoring startup, 65 customer conversations turned a hardware idea into a software product. At a bank, two dozen stakeholder interviews turned a scheduling mess into a tool two teams now use every day.</p>
+      <p>Now I'm finishing my MS with an AI focus, studying how to evaluate LLM systems, and building AI tools end to end, from discovery to a live deployment.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="work" aria-labelledby="work-h">
+  <div class="wrap">
+    <h2 id="work-h">Selected work</h2>
+
+    <article class="case">
+      <div>
+        <h3>Discovery outreach agent</h3>
+        <div class="when">Personal AI product, 2026. Built end to end.</div>
+        <p class="heard">Problem: researching each contact took longer than writing the email.</p>
+        <p>Customer discovery lives or dies on outreach, and personalizing every first email by hand doesn't scale. I'm rebuilding an AI outreach agent from zero, following each product phase in order: discovery, problem definition, MVP, and iteration.</p>
+        <details>
+          <summary>How I built it</summary>
+          <ul>
+            <li>Ran 8 discovery interviews before writing any code, to pin down where outreach time actually goes.</li>
+            <li>Shipped an MVP on Streamlit Cloud, running on Groq's free tier to keep the cost of testing at zero.</li>
+            <li>Next: an evaluation layer for the agent's output, applying what I learned in DeepLearning.AI's agent and RAG evaluation courses.</li>
+          </ul>
+        </details>
+        <div class="links">
+          <a href="https://outreach-agent-niha.streamlit.app">Try the live app</a>
+          <a href="https://github.com/Nihu1010/outreach-agent">View the code</a>
+        </div>
+      </div>
+      <aside class="side">
+        <div class="stat"><b>8</b><span>discovery interviews first</span></div>
+        <div class="stat"><b>Live</b><span>MVP on Streamlit Cloud</span></div>
+      </aside>
+    </article>
+
+    <article class="case">
+      <div>
+        <h3>SentinelAir: from particle counter to predictive software</h3>
+        <div class="when">Founding team, Product and Go-to-Market. Apr to Aug 2026.</div>
+        <p class="heard">Problem: every contamination event meant stopping the line and checking everything in the cleanroom.</p>
+        <p>We started out building a self-calibrating particle counter, an idea that won a Concept Award at the New York Business Plan Competition. Then I led customer discovery through the NSF I-Corps program, and the interviews pointed somewhere else: water damage and poor air quality were quietly wearing down million-dollar cleanroom machines.</p>
+        <details>
+          <summary>What changed because of the interviews</summary>
+          <ul>
+            <li>Ran 65 customer discovery interviews through NSF I-Corps (Interior Northeast Hub, Cornell); prospects said they would buy.</li>
+            <li>Helped pivot from hardware to software, with hardware moved to a later plan funded by software revenue.</li>
+            <li>Shaped a dashboard that guides inspections during a contamination event and aims to predict machine failures 14 days ahead.</li>
+            <li>Beta covering data from 5 machines piloted at RIT. Selected for RIT's Bernard Kozel StartUP Program.</li>
+          </ul>
+        </details>
+      </div>
+      <aside class="side">
+        <div class="stat"><b>65</b><span>customer interviews</span></div>
+        <div class="stat"><b>5</b><span>machines in the RIT beta</span></div>
+        <div class="stat"><b>14 days</b><span>failure prediction target</span></div>
+      </aside>
+    </article>
+
+    <article class="case">
+      <div>
+        <h3>AI email assistant for customer discovery</h3>
+        <div class="when">SentinelAir, 2026. Built with Base44 and Claude.</div>
+        <p class="heard">Problem: half an hour of research before every single outreach email.</p>
+        <p>Our team needed hundreds of interviews in a few weeks. I built an AI app that researched each contact's role and company to write a personalized first email, then turned their interview pain points into a tailored follow-up.</p>
+        <details>
+          <summary>Results and rollout</summary>
+          <ul>
+            <li>Cut research and drafting per contact from 35 minutes to 12.</li>
+            <li>Generated 40+ first-touch and follow-up emails for the 4-person team.</li>
+            <li>Ran a training session to roll the tool out to the team. First emails followed I-Corps rules: student-research framing, no product pitch.</li>
+          </ul>
+        </details>
+      </div>
+      <aside class="side">
+        <div class="stat"><b>35 to 12</b><span>minutes per contact</span></div>
+        <div class="stat"><b>40+</b><span>emails generated</span></div>
+      </aside>
+    </article>
+
+    <article class="case">
+      <div>
+        <h3>Scheduling rollout at Canandaigua National Bank</h3>
+        <div class="when">Wealth Strategy Intern. May to Aug 2025.</div>
+        <p class="heard">Problem: booking one client meeting took three or four emails back and forth.</p>
+        <p>On my own initiative, I set up and rolled out Microsoft Bookings for the trust and wealth management teams, after interviewing the people on both sides of every meeting.</p>
+        <details>
+          <summary>How it was adopted</summary>
+          <ul>
+            <li>Interviewed 24 internal stakeholders and 20+ attorneys across Rochester and Pittsford.</li>
+            <li>Replaced 3 to 4 back-and-forth emails with one invite and a confirmation.</li>
+            <li>Wrote a user guide shared with the whole team. Adopted by the 30+ person trust team and 25+ wealth managers.</li>
+          </ul>
+        </details>
+      </div>
+      <aside class="side">
+        <div class="stat"><b>55+</b><span>people using it</span></div>
+        <div class="stat"><b>44+</b><span>interviews</span></div>
+      </aside>
+    </article>
+  </div>
+</section>
+
+<section class="band" id="research" aria-labelledby="research-h">
+  <div class="wrap">
+    <h2 id="research-h">Research and AI projects</h2>
+    <div class="grid3">
+      <div class="note">
+        <span class="tag">Spring 2027</span>
+        <h3>Evaluating LLM review-mining pipelines</h3>
+        <p>MS capstone with Prof. Christopher Homan's research group at RIT. How well do LLM pipelines pull product insight out of app store reviews? The group is aiming to publish.</p>
+      </div>
+      <div class="note">
+        <span class="tag">2026, IEEE-style paper</span>
+        <h3>Budget-Aware AI Squad</h3>
+        <p>"Autonomous Cloud Governance via Budget-Aware AI Agent Mesh," with Siddharth Bhople. I wrote the paper and designed the Budget Guard Interceptor and ledger state machine that keep agents within a cloud budget.</p>
+      </div>
+      <div class="note">
+        <span class="tag">Fall 2026</span>
+        <h3>Securing federated learning</h3>
+        <p>Detecting malicious clients in federated training. Attackers were removed by round 2, every attacker was cleared in 12 of 20 runs, and no honest client was ever removed. I owned the analysis and report.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="education" aria-labelledby="edu-h">
+  <div class="wrap two">
+    <div>
+      <h2 id="edu-h">Education</h2>
+      <ul class="list">
+        <li>MS, Computer Science <span>May 2027</span><small>Rochester Institute of Technology. Advanced Certificate in AI.</small></li>
+        <li>MBA <span>Dec 2025</span><small>Rochester Institute of Technology. GPA 3.58.</small></li>
+        <li>BTech, Computer Science and Engineering <span>2022</span><small>NIT Surat, India.</small></li>
+      </ul>
+      <h2 style="margin-top:40px">Certifications</h2>
+      <ul class="list">
+        <li>Evaluating AI Agents <span>DeepLearning.AI</span></li>
+        <li>Building and Evaluating Advanced RAG <span>DeepLearning.AI</span></li>
+        <li>McKinsey Forward Program <span>Jul 2025</span></li>
+        <li>NSF I-Corps, Interior Northeast Hub <span>Cornell</span></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Skills</h2>
+      <div class="skills">
+        <div><h3>Product</h3><div class="chips"><span>Customer discovery</span><span>Stakeholder interviews</span><span>Go-to-market</span><span>Product pivots</span><span>User guides and training</span><span>Competitive research</span></div></div>
+        <div><h3>AI</h3><div class="chips"><span>Generative AI</span><span>LLM evaluation</span><span>AI agents</span><span>RAG evaluation</span><span>Federated learning</span></div></div>
+        <div><h3>Computer science</h3><div class="chips"><span>Distributed systems</span><span>Cloud computing</span><span>Cryptography</span><span>Cybersecurity</span></div></div>
+        <div><h3>Tools</h3><div class="chips"><span>Python</span><span>Streamlit</span><span>Groq API</span><span>Claude</span><span>Base44</span><span>Microsoft Bookings</span><span>LaTeX</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contact" aria-labelledby="contact-h">
+  <div class="wrap">
+    <h2 id="contact-h">Let's talk.</h2>
+    <p>I'm open to AI product, APM, and tech consulting roles starting January 2027. If you're building something people actually need, I'd like to hear about it.</p>
+    <div class="btns">
+      <a class="btn solid" href="mailto:YOUR_EMAIL@gmail.com">Email me</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/YOUR-LINKEDIN">Message me on LinkedIn</a>
+    </div>
+    <div class="addr">YOUR_EMAIL@gmail.com</div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><span>&copy; 2026 Niharika Ahirekar</span><span>Rochester, NY</span></div>
+</footer>
+
+<script>
+{
+  const cards=[
+    {t:'SentinelAir customers',n:65,x:40,y:26,r:-5},
+    {t:'Bank stakeholders',n:24,x:70,y:140,r:3},
+    {t:'Attorneys',n:20,x:30,y:250,r:-2},
+    {t:'Outreach agent discovery',n:8,x:80,y:350,r:4}
+  ];
+  const W=400,H=112;
+  const tally=(n)=>{
+    let s='',g=0,i=0,row=0,col=0;
+    const per=13;
+    for(let k=0;k<Math.ceil(n/5);k++){
+      const cnt=Math.min(5,n-k*5);
+      row=Math.floor(k/per);col=k%per;
+      const ox=20+col*28,oy=48+row*30;
+      for(let j=0;j<Math.min(cnt,4);j++)s+=`<line x1="${ox+j*5}" y1="${oy}" x2="${ox+j*5}" y2="${oy+20}"/>`;
+      if(cnt===5)s+=`<line class="x" x1="${ox-4}" y1="${oy+16}" x2="${ox+20}" y2="${oy+4}"/>`;
+    }
+    return s;
+  };
+  document.getElementById('cards').innerHTML=cards.map(c=>{
+    const h=H;
+    return `<g transform="rotate(${c.r} ${c.x+W/2} ${c.y+h/2})"><g class="deal">
+      <g transform="translate(${c.x} ${c.y})" filter="url(#sh)">
+        <rect width="${W}" height="${h}" rx="4" fill="var(--paper)" stroke="var(--line)"/>
+        <line x1="0" y1="34" x2="${W}" y2="34" stroke="var(--pink)" stroke-opacity=".5"/>
+        ${[64,94,124].filter(y=>y<h).map(y=>`<line x1="0" y1="${y}" x2="${W}" y2="${y}" stroke="var(--rule)" stroke-opacity=".6"/>`).join('')}
+        <text x="18" y="24" font-family="Caveat,cursive" font-size="22" fill="var(--ink)">${c.t}</text>
+        <text x="${W-18}" y="24" text-anchor="end" font-family="Spectral,serif" font-size="20" fill="var(--blue)">${c.n}</text>
+        <g class="tally">${tally(c.n)}</g>
+      </g></g></g>`;
+  }).join('');
+}
+</script>
+</body>
+</html>
