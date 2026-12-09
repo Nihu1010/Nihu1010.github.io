@@ -175,6 +175,37 @@ tr.win td{font-weight:600;background:var(--gold-soft)}
 .compare b{display:block;margin-bottom:4px}
 .note{background:var(--gold-soft);border-radius:12px;padding:14px 18px;margin:14px 0}
 
+
+/* timeline: sub-steps sit on the main line, text indented */
+.sub-tl{margin:12px 0 0}
+.sub-tl li{padding:0 0 12px 20px}
+.sub-tl li::before{left:-30px;top:6px;width:12px;height:12px;background:var(--gold);border:2px solid var(--bg)}
+/* pop-up section buttons: wrap, no scrolling */
+.dlg-body .tabs{flex-wrap:wrap;overflow:visible}
+.dlg-body .tabs button{padding:6px 12px;font-size:13.5px;min-height:34px}
+.dlg-body .tabs button.hl{background:var(--plum);color:#fff;border-color:var(--plum)}
+/* less wordy layouts */
+.tldr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border-radius:12px;overflow:hidden;margin:14px 0 4px}
+.tldr div{background:var(--card);padding:12px 14px;font-size:14.5px;line-height:1.4}
+.tldr b{display:block;font-size:12.5px;color:var(--plum);margin-bottom:3px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:8px 0 12px}
+.mini{background:var(--card);border-radius:12px;padding:13px 15px;font-size:14.5px;line-height:1.45;color:var(--soft)}
+.mini b{display:block;color:var(--ink);font-size:15px;margin-bottom:3px}
+.steps .mini i{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--gold);color:var(--ink);font:700 13px Inter,sans-serif;font-style:normal;margin-bottom:6px}
+.spec{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 16px;margin:6px 0 12px;font-size:15px}
+.spec dt{font-weight:600;color:var(--plum)}
+.spec dd{margin:0}
+.dlg-body .chips{margin:6px 0 10px}
+blockquote{margin:6px 0 0;padding:14px 18px;border-left:4px solid var(--gold);background:var(--card);border-radius:0 12px 12px 0;font:500 17px/1.5 Lora,Georgia,serif}
+.callout{background:var(--plum);color:#fff;border-radius:14px;padding:4px 22px 18px;margin-top:26px}
+.callout h3{color:#fff}
+.callout p{color:#F0E4EE}
+.callout .stat{background:rgba(255,255,255,.1)}
+.callout .stat b{color:var(--gold)}
+.callout .stat span{color:#F0E4EE}
+.iconbtn:disabled{opacity:.35;cursor:default}
+@media (max-width:600px){.tldr{grid-template-columns:1fr}}
+
 @media (max-width:860px){
   .hero .wrap,.about .wrap,.creds .wrap{grid-template-columns:1fr}
   .portrait{width:min(70vw,300px);order:-1}
@@ -404,83 +435,72 @@ tr.win td{font-weight:600;background:var(--gold-soft)}
 <!-- ============ CASE STUDIES (shown in the pop-up) ============ -->
 <div hidden id="cases">
 
-<article id="c-outreach-agent" data-group="projects" data-title="Discovery outreach agent">
+<article id="c-outreach-agent" data-group="projects">
   <div class="tags"><span class="pill tint">AI product</span><span class="pill gold">Live</span></div>
   <h2>Discovery outreach agent</h2>
   <p class="meta">Personal product, 2026. Built from zero, phase by phase.</p>
+  <div class="tldr"><div><b>Problem</b>Personalized outreach took ~35 min per contact</div><div><b>Built</b>An AI agent that researches and drafts, with fact checks</div><div><b>Result</b>100% template compliance, 90%+ quality in evals</div></div>
   <h3>Problem</h3>
-  <p>Customer discovery runs on outreach, and personalized outreach is slow. Researching one person's role, company and background, then writing the email, took about 35 minutes per contact.</p>
-  <h3>Origin story</h3>
-  <p>At SentinelAir, I built a first version in Base44 for our 4-person team. It cut research and drafting from <b>35 minutes to 12</b> per contact and generated <b>40+ emails</b>. The tool stayed with the company when I left, so I'm rebuilding it from zero, phase by phase.</p>
-  <h3>Users and research</h3>
-  <p>I interviewed <b>8 student founders</b> doing customer discovery through RIT's Kozel program and NSF I-Corps.</p>
-  <ol>
-    <li><b>Research is the bottleneck, not writing.</b> Finding a person's role, company and background took as long as finding the lead.</li>
-    <li><b>Volume decides results.</b> At about a 10% reply rate, a 200-interview target means roughly 300 emails a week. At 35 minutes each, that's a full-time job. The most common regret: "We should have done more outreach."</li>
-    <li><b>Trust depends on the email type.</b> First emails must read as genuine student research, not a sales pitch. Follow-ups only work if they mention specific details from the call.</li>
-  </ol>
+  <p>Customer discovery runs on outreach. Researching one person and writing a personalized email took about 35 minutes.</p>
+  <h3>Origin</h3>
+  <p>My first version at SentinelAir cut that to <b>12 minutes</b> and wrote <b>40+ emails</b>. It stayed with the company, so I'm rebuilding it from zero.</p>
+  <h3>Research</h3>
+  <p class="meta" style="margin-top:0">8 interviews with student founders in RIT's Kozel program and NSF I-Corps</p>
+  <div class="grid">
+    <div class="mini"><b>Research is the bottleneck</b>Finding someone's role and background took as long as finding the lead.</div>
+    <div class="mini"><b>Volume decides results</b>At ~10% replies, 200 interviews means ~300 emails a week.</div>
+    <div class="mini"><b>Trust depends on email type</b>First emails must read as student research. Follow-ups must cite the call.</div>
+  </div>
   <h3>Goals</h3>
-  <ul>
-    <li>Cut research and drafting time well below 35 minutes per contact</li>
-    <li><b>Zero made-up facts:</b> every claim traces back to a web source or the call notes</li>
-    <li>Drafts that need only light edits, measured as the percent of each draft the user changes before approving</li>
-  </ul>
+  <div class="chips"><span>Well under 35 min per contact</span><span>Zero made-up facts</span><span>Light edits only</span></div>
   <h3>Solution</h3>
-  <ol>
-    <li>Upload a contact sheet (Excel or CSV) with name, role, company, and optional call notes.</li>
-    <li>The agent picks the email type: no notes means a first email, notes mean a follow-up.</li>
-    <li><b>First email:</b> it researches the person and company online and writes one personalized paragraph inside your approved template.</li>
-    <li><b>Follow-up:</b> it pulls one specific detail from your call notes into your follow-up template.</li>
-    <li>Automated checks catch made-up numbers, copied text, sales language and wrong-person matches. Failing drafts are rewritten or flagged.</li>
-    <li>You review the draft with its sources, edit, and approve.</li>
-  </ol>
-  <h3>How it was built</h3>
-  <ul>
-    <li><b>Agent:</b> GPT-OSS 120B on Groq. <b>Judge:</b> GPT-OSS 20B, a separate model so the agent never grades its own work.</li>
-    <li><b>Research:</b> Tavily search API</li>
-    <li><b>Guardrails:</b> the AI fills only one blank in a fixed template, so it can't rewrite your wording. It must quote the source detail it used, and code verifies the quote exists.</li>
-    <li><b>Tracing:</b> Arize Phoenix logs every step, from search to draft to checks.</li>
-    <li><b>Evals:</b> 8 checks (6 code-based, 2 LLM judges) on 30 test contacts across 4 rounds</li>
-  </ul>
+  <div class="grid steps">
+    <div class="mini"><i>1</i><b>Upload contacts</b>Name, role, company, optional call notes</div>
+    <div class="mini"><i>2</i><b>Pick email type</b>No notes: first email. Notes: follow-up.</div>
+    <div class="mini"><i>3</i><b>Research and draft</b>One personalized paragraph in your template</div>
+    <div class="mini"><i>4</i><b>Automated checks</b>Catches made-up facts, sales language, wrong person</div>
+    <div class="mini"><i>5</i><b>Review and approve</b>See the draft with its sources, edit, send</div>
+  </div>
+  <h3>Build</h3>
+  <dl class="spec">
+    <dt>Agent</dt><dd>GPT-OSS 120B on Groq</dd>
+    <dt>Judge</dt><dd>GPT-OSS 20B, separate so the agent never grades itself</dd>
+    <dt>Research</dt><dd>Tavily search API</dd>
+    <dt>Guardrails</dt><dd>AI fills one blank only, and must quote a source that code verifies</dd>
+    <dt>Tracing</dt><dd>Arize Phoenix logs every step</dd>
+    <dt>Evals</dt><dd>8 checks on 30 test contacts, 4 rounds</dd>
+  </dl>
   <h3>Results</h3>
   <div class="stats">
     <div class="stat"><b>72% → 100%</b><span>Template compliance</span></div>
     <div class="stat"><b>0% → 100%</b><span>Wrong-person detection</span></div>
-    <div class="stat"><b>90%+</b><span>Grounding and quality (LLM judge), rounds 3 and 4</span></div>
+    <div class="stat"><b>90%+</b><span>Grounding and quality, rounds 3 and 4</span></div>
   </div>
-  <p>MVP live, with a public evaluation page inside the app.</p>
-  <h3>What's next</h3>
-  <ol>
-    <li><b>Human judge check:</b> hand-score 10 drafts and compare them with the LLM judge's scores. If we don't agree often enough, the judge's 90%+ scores can't be trusted yet. Rigorous evaluation comes before scaling.</li>
-    <li><b>Reply-rate tracking:</b> the real goal is interviews booked, not drafts written, so success should be measured by replies.</li>
-  </ol>
+  <h3>Next</h3>
+  <div class="grid">
+    <div class="mini"><b>Human judge check</b>Hand-score 10 drafts to see if the LLM judge can be trusted</div>
+    <div class="mini"><b>Reply-rate tracking</b>Measure interviews booked, not drafts written</div>
+  </div>
   <div class="links"><a class="btn solid" href="https://outreach-agent-niha.streamlit.app" target="_blank" rel="noopener">Try the live app (evals inside)</a><a class="btn ghost" href="https://github.com/Nihu1010/outreach-agent" target="_blank" rel="noopener">View the code</a></div>
 </article>
 
-<article id="c-agent-mesh" data-group="projects" data-title="Budget-Aware AI Agent Mesh">
+<article id="c-agent-mesh" data-group="projects">
   <div class="tags"><span class="pill tint">AI systems</span><span class="pill tint">Research paper</span></div>
   <h2>Budget-Aware AI Agent Mesh</h2>
   <p class="meta">CSCI 750, Cloud Computing, RIT. Spring 2026.</p>
+  <div class="tldr"><div><b>Problem</b>Chained AI agents can blow a budget before anyone notices</div><div><b>Built</b>A pre-flight budget guard plus smart model routing</div><div><b>Result</b>80% cheaper, zero overspending</div></div>
   <h3>Problem</h3>
-  <p>When AI agents call each other, costs multiply fast. A task estimated at 100 tokens can use 500, and across 3 chained agents that's <b>125x</b> the estimate. Agents can't see their remaining budget before they act, and traditional cloud cost tools only flag overspending <b>24 to 48 hours</b> after the money is gone.</p>
-  <h3>Who it's for</h3>
-  <p>Teams running multi-agent AI on a fixed cloud budget, especially in cost-sensitive, regulated fields like healthcare, finance and government.</p>
-  <h3>Goals</h3>
-  <ul>
-    <li><b>Zero overspending:</b> no request runs without budget approval</li>
-    <li><b>Lower cost without failing tasks</b></li>
-    <li><b>Near-zero delay</b> from the governance layer</li>
-  </ul>
+  <p>A task estimated at 100 tokens can use 500. Across 3 chained agents, that's <b>125x</b> the estimate, and cloud cost tools only flag it <b>24 to 48 hours</b> later.</p>
+  <p class="meta">Built for teams running multi-agent AI on a fixed budget, especially in healthcare, finance and government.</p>
   <h3>Solution</h3>
-  <ol>
-    <li><b>Circuit breaker:</b> sits between each agent and the LLM, estimates the cost of every request, and blocks it if it would exceed the budget.</li>
-    <li><b>Smart routing:</b> simple tasks (summarize, format, extract) go to a free local model, and reasoning tasks (synthesize, critique) go to GPT-4.</li>
-    <li><b>Self-correcting estimates:</b> learns from each agent's past spending so cost predictions get more accurate over time.</li>
-  </ol>
-  <h3>How it was built</h3>
-  <p>Live AWS (EC2, S3), CrewAI with Researcher and Writer agents, Ollama running Mistral 7B locally, and the OpenAI GPT-4 API with real billing.</p>
+  <div class="grid steps">
+    <div class="mini"><i>1</i><b>Circuit breaker</b>Estimates every request's cost and blocks it if over budget</div>
+    <div class="mini"><i>2</i><b>Smart routing</b>Simple tasks go to a free local model, reasoning to GPT-4</div>
+    <div class="mini"><i>3</i><b>Self-correcting estimates</b>Learns each agent's real spending over time</div>
+  </div>
+  <h3>Build</h3>
+  <div class="chips"><span>AWS EC2 and S3</span><span>CrewAI agents</span><span>Ollama with Mistral 7B</span><span>GPT-4 API, real billing</span></div>
   <h3>Results</h3>
-  <p class="meta" style="margin-top:0">Controlled experiments</p>
   <div class="scroll"><table>
     <thead><tr><th>Setup</th><th class="num">Spend</th><th class="num">Over budget</th><th>Task</th></tr></thead>
     <tbody>
@@ -490,109 +510,85 @@ tr.win td{font-weight:600;background:var(--gold-soft)}
     </tbody>
   </table></div>
   <div class="stats">
-    <div class="stat"><b>80%</b><span>Cost reduction from smart routing</span></div>
-    <div class="stat"><b>0.04 ms</b><span>Governance overhead per request</span></div>
-    <div class="stat"><b>100%</b><span>Over-budget requests blocked in stress tests</span></div>
+    <div class="stat"><b>80%</b><span>Cost reduction</span></div>
+    <div class="stat"><b>0.04 ms</b><span>Overhead per request</span></div>
+    <div class="stat"><b>100%</b><span>Over-budget calls blocked</span></div>
     <div class="stat"><b>50+</b><span>Stable runs</span></div>
   </div>
   <h3>Trade-offs</h3>
-  <ul>
-    <li>Keyword-based routing can misjudge tasks. "Summarize this contract clause" may need real reasoning.</li>
-    <li>A single budget tracker becomes a bottleneck past about 100 agents.</li>
-  </ul>
-  <h3>What's next</h3>
-  <ol>
-    <li><b>Value-aware task prioritization:</b> right now the system minimizes cost but treats every task as equally important. Adding a value score next to the cost estimate would put budget toward the tasks that matter most, such as revenue-generating work.</li>
-    <li><b>Decentralized budget negotiation:</b> instead of one central budget tracker, agents would bid for budget in an auction across a peer-to-peer network, with no single point of failure.</li>
-    <li><b>Cross-cloud arbitrage:</b> the system only runs on AWS today. Routing work across AWS, Azure and Google Cloud by real-time pricing would take advantage of price differences and choose regions by speed.</li>
-  </ol>
+  <div class="grid">
+    <div class="mini"><b>Routing can misjudge</b>"Summarize this contract clause" may need real reasoning</div>
+    <div class="mini"><b>One tracker, one bottleneck</b>Slows down past about 100 agents</div>
+  </div>
+  <h3>Next</h3>
+  <div class="grid">
+    <div class="mini"><b>Value-aware priority</b>Spend budget on the tasks that matter most, not just the cheapest</div>
+    <div class="mini"><b>Decentralized budgets</b>Agents bid for budget, removing the central bottleneck</div>
+    <div class="mini"><b>Cross-cloud arbitrage</b>Route work across AWS, Azure and Google Cloud by live pricing</div>
+  </div>
   <div class="links"><a class="btn solid" href="https://autonomous-cloud-governance.vercel.app/" target="_blank" rel="noopener">See the demo and paper</a></div>
   <p class="credit">Co-built with Siddharth Bhople for CSCI 750 (Cloud Computing), RIT.</p>
 </article>
 
-<article id="c-viomerse" data-group="projects" data-title="Viomerse go-to-market">
+<article id="c-viomerse" data-group="projects">
   <div class="tags"><span class="pill tint">Strategy</span><span class="pill tint">Go-to-market</span></div>
-  <h2>Viomerse: go-to-market strategy for an XR surgical training platform</h2>
+  <h2>Viomerse: go-to-market for an XR surgical training platform</h2>
   <p class="meta">Graduate consulting project, Jan to May 2025.</p>
+  <div class="tldr"><div><b>Problem</b>A new XR training platform needed market traction</div><div><b>Built</b>Market research, competitor benchmarks, segment scoring</div><div><b>Result</b>A 6-part go-to-market plan with a timeline</div></div>
   <h3>Context</h3>
-  <p>Viomerse, Inc. makes VioVision XR, an extended-reality system for remote surgical training that combines anatomical models, a headset and training software.</p>
-  <h3>Problem</h3>
-  <p>The new XR platform needed market traction. Our team answered three questions:</p>
-  <ol>
-    <li>How can it gain traction efficiently?</li>
-    <li>How can it prove product-market fit and stand apart from competitors?</li>
-    <li>How can surgical educators get comfortable with a new way of training?</li>
-  </ol>
+  <p>Viomerse makes VioVision XR, an extended-reality system for remote surgical training. We set out to find how it could gain traction, prove product-market fit, and win over surgical educators.</p>
   <h3>Approach</h3>
-  <ol>
-    <li><b>Discovery:</b> worked with Viomerse leadership to understand the business, technology and customers</li>
-    <li><b>Market research:</b> surgical education market structure, life cycle stage, and technology, social, legal and political trends</li>
-    <li><b>Strategy:</b> used the data to rank opportunities and build go-to-market plans</li>
-  </ol>
-  <h3>Analysis</h3>
-  <ul>
-    <li><b>Market life cycle:</b> XR surgical training has moved from the early (embryo) stage into the <b>growth stage</b>, which makes now the time to build market share.</li>
-    <li><b>Competitor landscape:</b> benchmarked <b>7 competitors</b> and grouped them by product performance and customer service.</li>
-    <li><b>Segment scoring:</b> rated <b>5 customer segments</b> (medical device companies, teaching hospitals, surgical training centers, mid-size health systems, medical schools) on market size, growth, profitability, competitive intensity, barriers to entry and timing.</li>
-    <li><b>Key finding:</b> teaching hospitals and surgical training centers offered the best mix of budget, centralized buying and real need.</li>
-  </ul>
-  <h3>Recommendations</h3>
-  <p>A 6-part plan with a timeline:</p>
-  <ol>
-    <li>Pilot programs with teaching hospitals, with modular pricing tiers</li>
-    <li>Website and digital engagement upgrades to generate more demo requests</li>
-    <li>Product roadmap: AI-driven onboarding and haptic feedback</li>
-    <li>Convert existing customers through bundles and loyalty programs</li>
-    <li>Partnerships with device makers and expert-led webinars</li>
-    <li>Compliance and cybersecurity upgrades (HIPAA, FDA 510(k))</li>
-  </ol>
+  <div class="grid steps">
+    <div class="mini"><i>1</i><b>Discovery</b>Sessions with Viomerse leadership</div>
+    <div class="mini"><i>2</i><b>Market research</b>Structure, life cycle and trends</div>
+    <div class="mini"><i>3</i><b>Strategy</b>Rank opportunities, build the plan</div>
+  </div>
+  <h3>Findings</h3>
+  <div class="grid">
+    <div class="mini"><b>Growth stage</b>XR surgical training has moved past its early stage, so now is the time to build share</div>
+    <div class="mini"><b>7 competitors</b>Benchmarked and grouped by product performance and service</div>
+    <div class="mini"><b>5 segments scored</b>On size, growth, profit, competition, entry barriers and timing</div>
+    <div class="mini"><b>Best fit</b>Teaching hospitals and surgical training centers</div>
+  </div>
+  <h3>Plan</h3>
+  <div class="chips"><span>Hospital pilots and pricing tiers</span><span>Digital engagement</span><span>AI onboarding and haptics roadmap</span><span>Convert existing customers</span><span>Partnerships and webinars</span><span>HIPAA and FDA compliance</span></div>
   <h3>My part</h3>
-  <p>I led the market life cycle analysis and the segment opportunity scoring, co-led the competitor benchmarking, and contributed to the trend analysis.</p>
+  <p>Led the life cycle analysis and segment scoring, co-led competitor benchmarking, and contributed to trend analysis.</p>
   <p class="credit">Team project with Dhwani Doshi and Philip Aaron, RIT.</p>
 </article>
 
-<article id="c-summarization" data-group="projects" data-title="Summarization model comparison">
+<article id="c-summarization" data-group="projects">
   <div class="tags"><span class="pill tint">AI evaluation</span><span class="pill tint">Research</span></div>
-  <h2>Which AI model summarizes best? BART vs PEGASUS vs T5Gemma</h2>
-  <p class="meta">CSCI 739, Theory and Practice of GenAI, RIT. Spring 2026.</p>
-  <h3>Problem</h3>
-  <p>Teams choosing an AI model for a summarization feature often rely on published benchmark scores. But those numbers come from huge training runs that most teams can't reproduce. How do models compare under the same realistic, limited budget, and do the scores tell the whole story?</p>
+  <h2>Which AI model summarizes best?</h2>
+  <p class="meta">BART vs PEGASUS vs T5Gemma. CSCI 739, Theory and Practice of GenAI, RIT. Spring 2026.</p>
+  <div class="tldr"><div><b>Problem</b>Benchmark scores come from runs most teams can't repeat</div><div><b>Built</b>A fair, same-budget comparison of 3 models</div><div><b>Result</b>BART won, and scores missed off-topic summaries</div></div>
   <h3>Approach</h3>
-  <ol>
-    <li><b>Replication:</b> re-ran BART and PEGASUS against published results on the CNN/DailyMail news dataset</li>
-    <li><b>Controlled comparison:</b> fine-tuned BART-large, PEGASUS-large and Google's newer T5Gemma under identical, reduced-compute conditions (same data, settings and decoding)</li>
-  </ol>
-  <p>Measured with ROUGE (overlap with reference summaries) and SacreBLEU.</p>
+  <div class="grid steps">
+    <div class="mini"><i>1</i><b>Replicate</b>Re-ran BART and PEGASUS against published results</div>
+    <div class="mini"><i>2</i><b>Compare fairly</b>Fine-tuned all 3 with identical data and settings</div>
+  </div>
   <h3>Results</h3>
-  <p class="meta" style="margin-top:0">ROUGE-1, controlled comparison</p>
+  <p class="meta" style="margin-top:0">ROUGE-1, same-budget comparison</p>
   <div class="bars">
     <div class="bar top"><span>BART-large</span><div class="track"><div class="fill" style="width:96%"></div></div><span class="v">32.27</span></div>
     <div class="bar"><span>T5Gemma-270M</span><div class="track"><div class="fill" style="width:93%"></div></div><span class="v">31.20</span></div>
     <div class="bar"><span>PEGASUS-large</span><div class="track"><div class="fill" style="width:87%"></div></div><span class="v">29.41</span></div>
   </div>
-  <ul>
-    <li>BART performed best in both tracks (44.06 ROUGE-1 in replication, against 39.58 for PEGASUS).</li>
-    <li><b>T5Gemma came within about 1 point of BART</b>, a strong result for the newest model.</li>
-    <li>PEGASUS trailed in the controlled run. That reflects our small training budget, not a general weakness.</li>
-  </ul>
-  <h3>Key insight: salience drift</h3>
-  <p>On some articles, models wrote <b>fluent, factually correct summaries about the wrong things</b>. For a news story about a university expelling a fraternity:</p>
+  <p>The newest model, T5Gemma, came within about 1 point of BART. PEGASUS trailed, likely because of our small training budget.</p>
+  <h3>Salience drift</h3>
+  <p>For a story about a university expelling a fraternity, models wrote fluent summaries about different things:</p>
   <div class="compare">
-    <div class="ok"><b>BART</b>Covered the expulsion and why it happened. On topic.</div>
-    <div class="off"><b>T5Gemma</b>Drifted into the fraternity's founding history.</div>
-    <div class="off"><b>PEGASUS</b>Listed founding date and alumni counts. Fluent, but off topic.</div>
+    <div class="ok"><b>BART</b>The expulsion and why. On topic.</div>
+    <div class="off"><b>T5Gemma</b>The fraternity's founding history</div>
+    <div class="off"><b>PEGASUS</b>Founding date and alumni counts</div>
   </div>
-  <div class="note"><b>Why it matters for products:</b> automated metrics alone can't confirm a model is ready to ship. You also need human or LLM-judge checks on what the summary chose to include.</div>
-  <h3>What's next</h3>
-  <ol>
-    <li>Train longer and evaluate on larger test sets</li>
-    <li>Compare against publicly available fine-tuned versions of each model</li>
-    <li>Test how summary length settings affect quality</li>
-  </ol>
-  <p class="credit">Team project with Sterling Alexander and Chris Obando for CSCI 739 (Theory and Practice of GenAI), RIT.</p>
+  <div class="note"><b>Why it matters:</b> metrics alone can't tell you a model is ready to ship. You also need checks on what it chose to include.</div>
+  <h3>Next</h3>
+  <div class="chips"><span>Train longer, test bigger</span><span>Compare public fine-tuned versions</span><span>Test summary length settings</span></div>
+  <p class="credit">Team project with Sterling Alexander and Chris Obando for CSCI 739, RIT.</p>
 </article>
 
-<article id="c-mapreduce" data-group="projects" data-title="Cache-Aware MapReduce">
+<article id="c-mapreduce" data-group="projects">
   <div class="tags"><span class="pill tint">Distributed systems</span><span class="pill tint">Python</span><span class="pill tint">Redis</span></div>
   <h2>Cache-Aware MapReduce for AI Embeddings</h2>
   <p class="meta">Spring 2026</p>
@@ -606,7 +602,7 @@ tr.win td{font-weight:600;background:var(--gold-soft)}
   <p class="credit">Co-built with Manikrishna Illa, RIT.</p>
 </article>
 
-<article id="c-twitter" data-group="projects" data-title="Twitter Sentiment Analysis">
+<article id="c-twitter" data-group="projects">
   <div class="tags"><span class="pill tint">Machine learning</span><span class="pill tint">NLP</span><span class="pill tint">Python</span></div>
   <h2>Twitter Sentiment Analysis</h2>
   <p class="meta">Aug 2023</p>
@@ -618,7 +614,7 @@ tr.win td{font-weight:600;background:var(--gold-soft)}
   </ul>
 </article>
 
-<article id="c-obesity" data-group="projects" data-title="Obesity Factors in America">
+<article id="c-obesity" data-group="projects">
   <div class="tags"><span class="pill tint">Statistics</span><span class="pill tint">Regression</span><span class="pill tint">Minitab</span><span class="pill tint">Tableau</span></div>
   <h2>Obesity Factors in America</h2>
   <p class="meta">Summer 2024</p>
@@ -630,7 +626,7 @@ tr.win td{font-weight:600;background:var(--gold-soft)}
   <p class="credit">MBA Data Analytics course, RIT.</p>
 </article>
 
-<article id="c-crime" data-group="projects" data-title="U.S. Crime Statistics Analysis">
+<article id="c-crime" data-group="projects">
   <div class="tags"><span class="pill tint">Data analysis</span><span class="pill tint">Hypothesis testing</span><span class="pill tint">Tableau</span></div>
   <h2>U.S. Crime Statistics Analysis</h2>
   <p class="meta">Summer 2024</p>
@@ -642,7 +638,7 @@ tr.win td{font-weight:600;background:var(--gold-soft)}
   <p class="credit">MBA Data Analytics course, RIT.</p>
 </article>
 
-<article id="c-fifa" data-group="projects" data-title="FIFA Unleashed">
+<article id="c-fifa" data-group="projects">
   <div class="tags"><span class="pill tint">SQL</span><span class="pill tint">PostgreSQL</span><span class="pill tint">Data mining</span></div>
   <h2>FIFA Unleashed: Big Data Management</h2>
   <p class="meta">2023</p>
@@ -653,65 +649,70 @@ tr.win td{font-weight:600;background:var(--gold-soft)}
   </ul>
 </article>
 
-<article id="c-sentinelair" data-group="experience" data-title="SentinelAir">
+<article id="c-sentinelair" data-group="experience">
   <div class="tags"><span class="pill tint">Startup</span><span class="pill tint">Founding team</span></div>
   <h2>SentinelAir: from hardware idea to software product</h2>
   <p class="meta">Founding Team, Product &amp; Go-to-Market. Apr to Aug 2026.</p>
+  <div class="tldr"><div><b>Problem</b>Cleanroom checks eat hours and miss damage</div><div><b>Did</b>65 customer interviews that drove a pivot to software</div><div><b>Result</b>A predictive dashboard, piloted at RIT</div></div>
   <h3>Context</h3>
-  <p>4-person founding team plus a remote engineer. Selected for RIT's Bernard Kozel StartUP Program, and presented at the RIT Student Accelerator Demo Day.</p>
-  <h3>The original idea</h3>
-  <p>A self-calibrating particle counter that would save labs thousands on vendor recalibration. It won a <b>Concept Award at the New York Business Plan Competition</b>.</p>
-  <h3>What customers said</h3>
-  <p>I led customer discovery through <b>NSF I-Corps</b>: <b>65 interviews</b> with cleanroom managers, facilities directors, and field service, operations and project managers, mainly at mid-size semiconductor fabs, plus pharma and biotech.</p>
+  <p>4-person founding team plus a remote engineer. Selected for RIT's Kozel StartUP Program and presented at RIT Accelerator Demo Day. Our first idea, a self-calibrating particle counter, won a <b>Concept Award</b> at the New York Business Plan Competition.</p>
+  <h3>Customers</h3>
+  <p class="meta" style="margin-top:0">65 NSF I-Corps interviews with cleanroom, facilities, operations and project managers, mainly at mid-size semiconductor fabs</p>
   <div class="stats">
-    <div class="stat"><b>30 to 40%</b><span>of managers' time spent on manual inspection</span></div>
-    <div class="stat"><b>~3 hours</b><span>a day checking the cleanroom, equipment by equipment</span></div>
-    <div class="stat"><b>1 to 2 months</b><span>that a single shutdown can idle multimillion-dollar machines</span></div>
+    <div class="stat"><b>30 to 40%</b><span>of managers' time on manual inspection</span></div>
+    <div class="stat"><b>~3 hrs</b><span>a day of equipment-by-equipment checks</span></div>
+    <div class="stat"><b>1 to 2 mo</b><span>a shutdown can idle million-dollar machines</span></div>
   </div>
-  <p>The bigger pain wasn't calibration. Water damage and poor air quality were quietly degrading million-dollar machines, and every contamination event meant <b>stopping the line and checking everything</b>.</p>
-  <h3>The pivot</h3>
+  <div class="note">The real pain wasn't calibration. Water damage and poor air quality were quietly degrading expensive machines.</div>
+  <h3>Pivot</h3>
   <p>Interviews plus limited funding pointed us to software first, with hardware moved to a later plan funded by software revenue.</p>
-  <h3>What we built</h3>
-  <ul>
-    <li><b>One dashboard</b> across multiple cleanrooms</li>
-    <li><b>Works with existing sensors and legacy systems</b>, so no hardware swap</li>
-    <li><b>Predicts equipment damage 14+ days ahead</b> and auto-diagnoses the root cause</li>
-    <li>Machine health analysis, automated contamination alerts and audit-ready reports</li>
-  </ul>
-  <p>Other dashboards alert after a threshold is breached. SentinelAir warns before. A beta with data from <b>5 machines</b> was piloted in RIT cleanrooms.</p>
-  <h3>Scaling discovery with AI</h3>
-  <p>To reach our interview targets, I built a Base44 app that researched each contact and drafted personalized emails. It cut prep from <b>35 to 12 minutes</b> per contact, generated <b>40+ emails</b>, and I trained the team on it. This later became my Discovery outreach agent project.</p>
+  <h3>Product</h3>
+  <div class="grid">
+    <div class="mini"><b>One dashboard</b>Across multiple cleanrooms</div>
+    <div class="mini"><b>Works with what's there</b>Existing sensors and legacy systems</div>
+    <div class="mini"><b>Predicts 14+ days out</b>And auto-diagnoses root cause</div>
+    <div class="mini"><b>Alerts and reports</b>Contamination alerts, audit-ready reports</div>
+  </div>
+  <p>Other dashboards alert after a threshold breaks. Ours warns before. Beta with data from <b>5 machines</b> in RIT cleanrooms.</p>
+  <h3>AI for discovery</h3>
+  <p>I built a Base44 app that researched contacts and drafted emails, cutting prep from <b>35 to 12 minutes</b> and writing <b>40+ emails</b>. It later became my Discovery outreach agent.</p>
   <h3>If I did it again</h3>
-  <p>At my next startup, I'd ask for letters of intent much earlier. "We'd buy this" in an interview isn't the same as putting it in writing, and I'd want to know which prospects were truly committed before building too far.</p>
+  <blockquote>At my next startup, I'd ask for letters of intent much earlier. "We'd buy this" in an interview isn't the same as putting it in writing.</blockquote>
 </article>
 
-<article id="c-cnb" data-group="experience" data-title="Canandaigua National Bank">
+<article id="c-cnb" data-group="experience">
   <div class="tags"><span class="pill tint">Strategy</span><span class="pill tint">Internship</span></div>
   <h2>Growing a community bank's trust business</h2>
   <p class="meta">Wealth Strategy Intern, Canandaigua National Bank &amp; Trust. May to Aug 2025.</p>
-  <h3>The question</h3>
-  <p>How can a 140-year-old community bank grow its trust and estate business when people avoid talking about estate planning, and younger generations don't know what the bank offers?</p>
+  <div class="tldr"><div><b>Problem</b>Estate planning carries stigma, and younger clients don't know the bank's services</div><div><b>Did</b>33 interviews, competitor benchmarks, client data analysis</div><div><b>Result</b>Growth recommendations, plus a scheduling fix 55+ people use</div></div>
   <h3>Research</h3>
-  <ul>
-    <li><b>24 internal interviews</b> across trust officers, advisors and support teams to map strengths, gaps and workflows</li>
-    <li><b>9 interviews with referral partners</b> (estate attorneys and advisors in New York and Florida), selected from cleaned referral data to include both top and low referrers</li>
-    <li><b>Benchmarked 8 competitors</b>, from national private banks to local credit unions, on services, fees, client experience, technology and local presence</li>
-  </ul>
-  <h3>Key findings</h3>
-  <ul>
-    <li><b>Clients value the local, personal service</b> that national banks can't match, but many don't know the bank's full range of services.</li>
-    <li><b>61% of trust accounts came from people with no prior relationship with the bank</b>, so referral partners are a key growth channel.</li>
-    <li><b>Technology and paperwork</b> were the biggest internal pain points.</li>
-  </ul>
+  <div class="stats">
+    <div class="stat"><b>24</b><span>internal interviews across trust, advisory and support teams</span></div>
+    <div class="stat"><b>9</b><span>referral-partner interviews in New York and Florida</span></div>
+    <div class="stat"><b>8</b><span>competitors benchmarked, national to local</span></div>
+  </div>
+  <h3>Findings</h3>
+  <div class="grid">
+    <div class="mini"><b>Local service wins</b>But many clients don't know the full range of services</div>
+    <div class="mini"><b>61% are new relationships</b>Most trust clients had no prior account, so referral partners drive growth</div>
+    <div class="mini"><b>Tech and paperwork</b>The biggest internal pain points</div>
+  </div>
   <h3>Recommendations</h3>
-  <p>Plain-language education content and myth-busting videos to reduce the stigma, deeper referral-partner engagement, CRM and data cleanup, and process automation.</p>
-  <h3>Side project: fixing scheduling</h3>
-  <p>During interviews I noticed that booking one client meeting took <b>3 or 4 back-and-forth emails</b>. I set up Microsoft Bookings, wrote a user guide for the team, and cut each booking to <b>one email plus a confirmation</b>. It was adopted by the <b>30+ person trust team and 25+ wealth managers</b>.</p>
+  <div class="chips"><span>Plain-language education</span><span>Myth-busting videos</span><span>Deeper referral partnerships</span><span>CRM and data cleanup</span><span>Process automation</span></div>
+  <div class="callout">
+    <h3>Side project: fixing scheduling</h3>
+    <p>During interviews I noticed one client meeting took <b>3 or 4 back-and-forth emails</b> to book. I set up Microsoft Bookings and wrote a user guide for the team.</p>
+    <div class="stats">
+      <div class="stat"><b>3 or 4 → 1</b><span>emails per booking, plus a confirmation</span></div>
+      <div class="stat"><b>55+</b><span>trust staff and wealth managers using it</span></div>
+    </div>
+  </div>
   <h3>If I did it again</h3>
-  <p>I'd turn the findings into a one-line value proposition and a plan for each client generation, and rank the recommendations by impact.</p>
+  <blockquote>I'd turn the findings into a one-line value proposition and a plan for each client generation, and rank the recommendations by impact.</blockquote>
 </article>
 
 </div>
+
 
 <dialog id="dlg" aria-labelledby="dlg-title">
   <div class="dlg-bar">
@@ -743,7 +744,7 @@ tr.win td{font-weight:600;background:var(--gold-soft)}
     const clone = src.cloneNode(true);
     clone.removeAttribute('id');
     const heads = [...clone.querySelectorAll('h3')];
-    if (heads.length > 2) {
+    if (heads.length > 1) {
       const tabs = document.createElement('div');
       tabs.className = 'tabs';
       heads.forEach((h, i) => {
@@ -751,6 +752,7 @@ tr.win td{font-weight:600;background:var(--gold-soft)}
         const b = document.createElement('button');
         b.type = 'button';
         b.textContent = h.textContent;
+        if (h.closest('.callout')) b.className = 'hl';
         b.addEventListener('click', () => h.scrollIntoView({behavior: 'smooth', block: 'start'}));
         tabs.appendChild(b);
       });
@@ -763,6 +765,8 @@ tr.win td{font-weight:600;background:var(--gold-soft)}
     if (h2) h2.id = 'dlg-title';
     const g = groupOf(id), i = g.findIndex(c => c.id === 'c-' + id);
     count.textContent = (i + 1) + ' of ' + g.length;
+    document.getElementById('dlg-prev').disabled = i === 0;
+    document.getElementById('dlg-next').disabled = i === g.length - 1;
     if (!dlg.open) dlg.showModal();
     if (pushHash) history.replaceState(null, '', '#' + id);
   }
@@ -771,7 +775,9 @@ tr.win td{font-weight:600;background:var(--gold-soft)}
     const g = groupOf(current);
     if (!g.length) return;
     const i = g.findIndex(c => c.id === 'c-' + current);
-    show(g[(i + d + g.length) % g.length].id.slice(2), true);
+    const j = i + d;
+    if (j < 0 || j >= g.length) return;
+    show(g[j].id.slice(2), true);
   }
 
   function close() { dlg.close(); }
