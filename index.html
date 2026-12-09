@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Niharika Ahirekar | AI Product</title>
-<meta name="description" content="Niharika (Nihu) Ahirekar: MS Computer Science (AI) and MBA at RIT. I build AI products, and prove it works.">
+<meta name="description" content="Niharika (Nihu) Ahirekar: MS Computer Science (AI) and MBA at RIT. I build AI products, and prove they work.">
 <meta property="og:title" content="Niharika Ahirekar | AI Product">
-<meta property="og:description" content="I build AI products, and prove it works. MS Computer Science (AI) and MBA, RIT. Open to AI PM, APM and tech consulting roles from January 2027.">
+<meta property="og:description" content="I build AI products, and prove they work. MS Computer Science (AI) and MBA, RIT. Open to AI PM, APM and tech consulting roles from January 2027.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://nihu1010.github.io/">
 <meta property="og:image" content="https://nihu1010.github.io/photo.jpg">
@@ -207,6 +207,8 @@ blockquote{margin:6px 0 0;padding:14px 18px;border-left:4px solid var(--gold);ba
 .callout .stat{background:rgba(255,255,255,.1)}
 .callout .stat b{color:var(--gold)}
 .callout .stat span{color:#F0E4EE}
+.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:600px){.grid.two{grid-template-columns:1fr}}
 .iconbtn:disabled{opacity:.35;cursor:default}
 @media (max-width:600px){.tldr{grid-template-columns:1fr}.tldr div{border-left:0;border-top:1px solid rgba(255,255,255,.16)}.tldr div:first-child{border-top:0}}
 
@@ -219,6 +221,7 @@ blockquote{margin:6px 0 0;padding:14px 18px;border-left:4px solid var(--gold);ba
   .compare{grid-template-columns:1fr}
 }
 @media (max-width:600px){
+  .hero .pill.gold{border-radius:12px;font-size:13.5px;padding:8px 14px;line-height:1.4}
   .navlinks{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px}
   .navlinks a{flex:none}
   dialog{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0;margin:0}
@@ -253,7 +256,7 @@ blockquote{margin:6px 0 0;padding:14px 18px;border-left:4px solid var(--gold);ba
   <div class="wrap">
     <div>
       <div class="hello">Hi, I'm Nihu.</div>
-      <h1>I build AI products, and prove it works.</h1>
+      <h1>I build AI products, and prove they work.</h1>
       <p class="sub">I research the problem, build the product, and measure whether it works. MS in Computer Science (AI) and MBA, RIT.</p>
       <div class="btns">
         <a class="btn solid" href="Niharika-Ahirekar-Resume.pdf" target="_blank" rel="noopener">Download Resume</a>
@@ -342,7 +345,7 @@ blockquote{margin:6px 0 0;padding:14px 18px;border-left:4px solid var(--gold);ba
       <article class="card">
         <div class="tags"><span class="pill tint">AI product</span><span class="pill gold">Live</span></div>
         <h3>Discovery outreach agent</h3>
-        <p>An AI agent that researches contacts and drafts personalized outreach emails, with built-in checks so it never makes things up.</p>
+        <p>v1 cut outreach prep from 35 to 12 minutes at SentinelAir. v2 adds fact-checking and evals: an AI agent that researches contacts and drafts emails that never make things up.</p>
         <div class="actions"><button class="linkbtn" data-open="outreach-agent">Read the full case study</button><a href="https://outreach-agent-niha.streamlit.app" target="_blank" rel="noopener">Try the live app</a></div>
       </article>
       <article class="card">
@@ -358,9 +361,9 @@ blockquote{margin:6px 0 0;padding:14px 18px;border-left:4px solid var(--gold);ba
         <div class="actions"><button class="linkbtn" data-open="summarization">Read the full case study</button></div>
       </article>
       <article class="card">
-        <div class="tags"><span class="pill tint">Strategy</span><span class="pill tint">Go-to-market</span></div>
-        <h3>Viomerse: go-to-market strategy for an XR surgical training platform</h3>
-        <p>Market research, competitor benchmarking and a weighted segment-scoring model that produced a 6-part go-to-market plan.</p>
+        <div class="tags"><span class="pill tint">Strategy</span><span class="pill tint">Go-to-Market</span></div>
+        <h3>Viomerse: Go-to-Market strategy for an XR surgical training platform</h3>
+        <p>Market research, competitor benchmarking and a weighted segment-scoring model that produced a 6-part Go-to-Market plan.</p>
         <div class="actions"><button class="linkbtn" data-open="viomerse">Read the full case study</button></div>
       </article>
     </div>
@@ -409,7 +412,7 @@ blockquote{margin:6px 0 0;padding:14px 18px;border-left:4px solid var(--gold);ba
     </div>
     <div>
       <h2>Skills</h2>
-      <div class="skillgroup"><h3>Product</h3><div class="chips"><span>Customer discovery</span><span>User interviews</span><span>Competitive analysis</span><span>Market segmentation</span><span>Go-to-market strategy</span><span>Product rollout</span></div></div>
+      <div class="skillgroup"><h3>Product</h3><div class="chips"><span>Customer discovery</span><span>User interviews</span><span>Competitive analysis</span><span>Market segmentation</span><span>Go-to-Market strategy</span><span>Product rollout</span></div></div>
       <div class="skillgroup"><h3>AI</h3><div class="chips"><span>LLM evaluation</span><span>AI agents</span><span>RAG evaluation</span><span>Prompt design and guardrails</span><span>Model benchmarking</span></div></div>
       <div class="skillgroup"><h3>Data &amp; tools</h3><div class="chips"><span>Python</span><span>SQL</span><span>Tableau</span><span>Minitab</span><span>Streamlit</span><span>AWS</span><span>Hugging Face</span></div></div>
     </div>
@@ -442,50 +445,40 @@ blockquote{margin:6px 0 0;padding:14px 18px;border-left:4px solid var(--gold);ba
 <article id="c-outreach-agent" data-group="projects">
   <div class="tags"><span class="pill tint">AI product</span><span class="pill gold">Live</span></div>
   <h2>Discovery outreach agent</h2>
-  <p class="meta">Personal product, 2026. Built from zero, phase by phase.</p>
-  <div class="tldr"><div><b>Problem</b>Personalized outreach took ~35 min per contact</div><div><b>Built</b>An AI agent that researches and drafts, with fact checks</div><div><b>Result</b>100% template compliance, 90%+ quality in evals</div></div>
+  <p class="meta">v1 at SentinelAir, then a personal rebuild with evals. 2026.</p>
+  <div class="tldr"><div><b>Problem</b>~35 minutes of research per contact before a single email went out</div><div><b>Built</b>An AI agent that researches, drafts and fact-checks every email</div><div><b>Result</b>100% template compliance, 90%+ grounding in evals</div></div>
   <h3>Problem</h3>
-  <p>Customer discovery runs on outreach. Researching one person and writing a personalized email took about 35 minutes.</p>
-  <h3>Origin</h3>
-  <p>My first version at SentinelAir cut that to <b>12 minutes</b> and wrote <b>40+ emails</b>. It stayed with the company, so I'm rebuilding it from zero.</p>
-  <h3>Research</h3>
-  <p class="meta" style="margin-top:0">8 interviews with student founders in RIT's Kozel program and NSF I-Corps</p>
+  <p>Customer discovery lives or dies on outreach. In <b>8 interviews</b> with student founders in RIT's Kozel program and NSF I-Corps, research came up as the bottleneck: about <b>35 minutes per contact</b> before a single email went out.</p>
   <div class="grid">
     <div class="mini"><b>Research is the bottleneck</b>Finding someone's role and background took as long as finding the lead.</div>
     <div class="mini"><b>Volume decides results</b>At ~10% replies, 200 interviews means ~300 emails a week.</div>
     <div class="mini"><b>Trust depends on email type</b>First emails must read as student research. Follow-ups must cite the call.</div>
   </div>
-  <h3>Goals</h3>
-  <div class="chips"><span>Well under 35 min per contact</span><span>Zero made-up facts</span><span>Light edits only</span></div>
-  <h3>Solution</h3>
-  <div class="grid steps">
-    <div class="mini"><b><i>1</i>Upload contacts</b>Name, role, company, optional call notes</div>
+  <h3>v1 at SentinelAir</h3>
+  <p>I built an AI email assistant in Base44 with Claude. It cut research and drafting from <b>35 to 12 minutes</b> per contact and drafted <b>40+ emails</b> for our 4-person team.</p>
+  <div class="note"><b>What it lacked:</b> no fact-checking and no way to measure quality. It also stayed with the company when I left, so v2 fixes both.</div>
+  <h3>v2 rebuild</h3>
+  <div class="grid steps two">
+    <div class="mini"><b><i>1</i>Upload contacts</b>A contact sheet with name, role, company and optional call notes</div>
     <div class="mini"><b><i>2</i>Pick email type</b>No notes: first email. Notes: follow-up.</div>
-    <div class="mini"><b><i>3</i>Research and draft</b>One personalized paragraph in your template</div>
-    <div class="mini"><b><i>4</i>Automated checks</b>Catches made-up facts, sales language, wrong person</div>
-    <div class="mini"><b><i>5</i>Review and approve</b>See the draft with its sources, edit, send</div>
+    <div class="mini"><b><i>3</i>Research and draft</b>Web research, then one personalized paragraph inside an approved template</div>
+    <div class="mini"><b><i>4</i>Check before you see it</b>Code catches made-up numbers, copied source text and wrong-person matches</div>
   </div>
-  <h3>Build</h3>
-  <dl class="spec">
-    <dt>Agent</dt><dd>GPT-OSS 120B on Groq</dd>
-    <dt>Judge</dt><dd>GPT-OSS 20B, separate so the agent never grades itself</dd>
-    <dt>Research</dt><dd>Tavily search API</dd>
-    <dt>Guardrails</dt><dd>AI fills one blank only, and must quote a source that code verifies</dd>
-    <dt>Tracing</dt><dd>Arize Phoenix logs every step</dd>
-    <dt>Evals</dt><dd>8 checks on 30 test contacts, 4 rounds</dd>
-  </dl>
-  <h3>Results</h3>
+  <h3>Evals</h3>
+  <p class="meta" style="margin-top:0">8 checks (6 code, 2 LLM judges) on 30 synthetic contacts across 4 rounds</p>
   <div class="stats">
     <div class="stat"><b>72% → 100%</b><span>Template compliance</span></div>
-    <div class="stat"><b>0% → 100%</b><span>Wrong-person detection</span></div>
-    <div class="stat"><b>90%+</b><span>Grounding and quality, rounds 3 and 4</span></div>
+    <div class="stat"><b>0% → 100%</b><span>Correct-person matching</span></div>
+    <div class="stat"><b>90%+</b><span>Grounding (LLM-judged), later rounds</span></div>
   </div>
+  <h3>Stack</h3>
+  <div class="chips"><span>Streamlit</span><span>Groq: GPT-OSS 120B agent</span><span>Separate GPT-OSS 20B judge</span><span>Tavily search</span><span>Arize Phoenix tracing</span></div>
   <h3>Next</h3>
   <div class="grid">
     <div class="mini"><b>Human judge check</b>Hand-score 10 drafts to see if the LLM judge can be trusted</div>
     <div class="mini"><b>Reply-rate tracking</b>Measure interviews booked, not drafts written</div>
   </div>
-  <div class="links"><a class="btn solid" href="https://outreach-agent-niha.streamlit.app" target="_blank" rel="noopener">Try the live app (evals inside)</a><a class="btn ghost" href="https://github.com/Nihu1010/outreach-agent" target="_blank" rel="noopener">View the code</a></div>
+  <div class="links"><a class="btn solid" href="https://outreach-agent-niha.streamlit.app" target="_blank" rel="noopener">Try the live app</a><a class="btn ghost" href="https://outreach-agent-niha.streamlit.app/Evals" target="_blank" rel="noopener">See the evals</a><a class="btn ghost" href="https://github.com/Nihu1010/outreach-agent" target="_blank" rel="noopener">View the code</a></div>
 </article>
 
 <article id="c-agent-mesh" data-group="projects">
@@ -566,10 +559,10 @@ blockquote{margin:6px 0 0;padding:14px 18px;border-left:4px solid var(--gold);ba
 </article>
 
 <article id="c-viomerse" data-group="projects">
-  <div class="tags"><span class="pill tint">Strategy</span><span class="pill tint">Go-to-market</span></div>
-  <h2>Viomerse: go-to-market for an XR surgical training platform</h2>
+  <div class="tags"><span class="pill tint">Strategy</span><span class="pill tint">Go-to-Market</span></div>
+  <h2>Viomerse: Go-to-Market for an XR surgical training platform</h2>
   <p class="meta">Graduate consulting project, Jan to May 2025.</p>
-  <div class="tldr"><div><b>Problem</b>A new XR training platform needed market traction</div><div><b>Built</b>Market research, competitor benchmarks, segment scoring</div><div><b>Result</b>A 6-part go-to-market plan with a timeline</div></div>
+  <div class="tldr"><div><b>Problem</b>A new XR training platform needed market traction</div><div><b>Built</b>Market research, competitor benchmarks, segment scoring</div><div><b>Result</b>A 6-part Go-to-Market plan with a timeline</div></div>
   <h3>Context</h3>
   <p>Viomerse makes VioVision XR, an extended-reality system for remote surgical training. We set out to find how it could gain traction, prove product-market fit, and win over surgical educators.</p>
   <h3>Approach</h3>
@@ -596,12 +589,21 @@ blockquote{margin:6px 0 0;padding:14px 18px;border-left:4px solid var(--gold);ba
   <div class="tags"><span class="pill tint">Distributed systems</span><span class="pill tint">Python</span><span class="pill tint">Redis</span></div>
   <h2>Cache-Aware MapReduce for AI Embeddings</h2>
   <p class="meta">Spring 2026</p>
-  <ul>
-    <li><b>Problem:</b> AI search and RAG systems turn huge document sets into embeddings, and repeated text (boilerplate, templates) gets processed over and over, which wastes compute and API spend.</li>
-    <li><b>Built:</b> a MapReduce-style pipeline that fingerprints each text chunk (SHA-256) and shares results across parallel workers through a Redis cache, with task retries, timeout recovery and 63 unit tests.</li>
-    <li><b>Results (controlled tests):</b> caching gave about 5x, parallel workers added about 1.9x, for <b>9.6x total throughput</b>. Embedding calls dropped in exact proportion to duplicate content, and repeat runs needed zero model calls.</li>
-    <li>Packaged as a pip-installable library that works with any embedding model (local, OpenAI, Cohere).</li>
-  </ul>
+  <div class="tldr"><div><b>Problem</b>Repeated text gets re-embedded, wasting compute and API spend</div><div><b>Built</b>A shared-cache pipeline with parallel workers</div><div><b>Result</b>9.6x faster in controlled tests</div></div>
+  <h3>How it works</h3>
+  <div class="grid steps">
+    <div class="mini"><b><i>1</i>Fingerprint</b>Each text chunk gets a SHA-256 content hash</div>
+    <div class="mini"><b><i>2</i>Check the cache</b>Seen before? Reuse it from Redis instead of calling the model</div>
+    <div class="mini"><b><i>3</i>Run in parallel</b>Workers share one cache, with retries and timeout recovery</div>
+  </div>
+  <h3>Results</h3>
+  <div class="stats">
+    <div class="stat"><b>~5x</b><span>from caching</span></div>
+    <div class="stat"><b>~1.9x</b><span>more from parallel workers</span></div>
+    <div class="stat"><b>0</b><span>model calls on repeat runs</span></div>
+  </div>
+  <h3>Build</h3>
+  <div class="chips"><span>Python</span><span>Redis</span><span>63 unit tests</span><span>pip-installable library</span><span>Works with local, OpenAI or Cohere models</span></div>
   <div class="links"><a class="btn solid" href="cache-aware-mapreduce-paper.pdf" target="_blank" rel="noopener">Read the paper</a></div>
   <p class="credit">Co-built with Manikrishna Illa, RIT.</p>
 </article>
@@ -610,23 +612,33 @@ blockquote{margin:6px 0 0;padding:14px 18px;border-left:4px solid var(--gold);ba
   <div class="tags"><span class="pill tint">Machine learning</span><span class="pill tint">NLP</span><span class="pill tint">Python</span></div>
   <h2>Twitter Sentiment Analysis</h2>
   <p class="meta">Aug 2023</p>
-  <ul>
-    <li><b>Question:</b> which machine learning model best predicts whether a tweet is positive or negative, and can tweet sentiment track public opinion on social issues?</li>
-    <li>Cleaned and standardized <b>43,000+ tweets</b> (mentions, URLs, emojis, hashtags), then extracted single-word and word-pair (unigram and bigram) features. Adding word pairs noticeably boosted accuracy.</li>
-    <li>Compared <b>9 models</b> (Naive Bayes, Decision Tree, Random Forest, XGBoost, SVM, MLP, CNN, RNN and more). <b>Random Forest won at 94.32%</b>, against a word-counting baseline of 68.96%.</li>
-    <li><b>Key insight:</b> real tweets are often neutral, so a positive/negative split can't reliably track public opinion. A graded scale (−2 to +2) would capture it better.</li>
-  </ul>
+  <div class="tldr"><div><b>Problem</b>Which model best reads whether a tweet is positive or negative?</div><div><b>Built</b>A comparison of 9 models on 43,000+ tweets</div><div><b>Result</b>Random Forest won at 94.32%</div></div>
+  <h3>Approach</h3>
+  <div class="grid steps">
+    <div class="mini"><b><i>1</i>Clean</b>Standardized mentions, URLs, emojis and hashtags</div>
+    <div class="mini"><b><i>2</i>Extract features</b>Single words and word pairs. Pairs boosted accuracy.</div>
+    <div class="mini"><b><i>3</i>Compare 9 models</b>Naive Bayes to CNNs, RNNs and XGBoost</div>
+  </div>
+  <h3>Results</h3>
+  <div class="stats">
+    <div class="stat"><b>94.32%</b><span>Random Forest, best model</span></div>
+    <div class="stat"><b>68.96%</b><span>Word-counting baseline</span></div>
+  </div>
+  <div class="note"><b>Insight:</b> many tweets are neutral, so a positive/negative split can't reliably track public opinion. A graded scale (−2 to +2) would work better.</div>
 </article>
 
 <article id="c-obesity" data-group="projects">
   <div class="tags"><span class="pill tint">Statistics</span><span class="pill tint">Regression</span><span class="pill tint">Minitab</span><span class="pill tint">Tableau</span></div>
   <h2>Obesity Factors in America</h2>
   <p class="meta">Summer 2024</p>
-  <ul>
-    <li>Analyzed USDA county data for Rochester Regional Health to target obesity programs where they'd matter most.</li>
-    <li><b>Strongest links to obesity:</b> physical inactivity (r = 0.71) and lower median household income (r = −0.46).</li>
-    <li>Hypothesis tests showed significant relationships between obesity and fast food density, smoking rates and low-income food access.</li>
-  </ul>
+  <div class="tldr"><div><b>Problem</b>Where should obesity programs focus to matter most?</div><div><b>Did</b>Regression and hypothesis tests on USDA county data</div><div><b>Result</b>Inactivity and income are the strongest links</div></div>
+  <h3>Findings</h3>
+  <div class="stats">
+    <div class="stat"><b>r = 0.71</b><span>Physical inactivity</span></div>
+    <div class="stat"><b>r = −0.46</b><span>Median household income</span></div>
+  </div>
+  <p>Fast food density, smoking rates and how close low-income residents live to a grocery store also showed significant relationships with obesity.</p>
+  <p class="meta">Analysis framed for Rochester Regional Health.</p>
   <p class="credit">MBA Data Analytics course, RIT.</p>
 </article>
 
@@ -634,11 +646,13 @@ blockquote{margin:6px 0 0;padding:14px 18px;border-left:4px solid var(--gold);ba
   <div class="tags"><span class="pill tint">Data analysis</span><span class="pill tint">Hypothesis testing</span><span class="pill tint">Tableau</span></div>
   <h2>U.S. Crime Statistics Analysis</h2>
   <p class="meta">Summer 2024</p>
-  <ul>
-    <li>Compared case-resolution rates across law enforcement groups and found meaningful differences.</li>
-    <li>Found about <b>31% of murders involved family members and about three-quarters involved someone the victim knew</b>, which points to relationship-based intervention programs.</li>
-    <li>Analyzed state gun-law strength against gun-crime rates: no direct correlation, suggesting socioeconomic factors play a bigger role. Handguns were the most common weapon across all states.</li>
-  </ul>
+  <div class="tldr"><div><b>Problem</b>What can crime data tell police and policymakers?</div><div><b>Did</b>Hypothesis tests and Tableau analysis of U.S. crime data</div><div><b>Result</b>Most murders involve someone the victim knew</div></div>
+  <h3>Findings</h3>
+  <div class="grid">
+    <div class="mini"><b>Known offenders</b>~31% of murders involved family, and ~75% someone the victim knew</div>
+    <div class="mini"><b>Resolution varies</b>Case-resolution rates differed across law enforcement groups</div>
+    <div class="mini"><b>Gun laws</b>No direct link between law strength and gun crime. Handguns were most common everywhere.</div>
+  </div>
   <p class="credit">MBA Data Analytics course, RIT.</p>
 </article>
 
@@ -646,11 +660,13 @@ blockquote{margin:6px 0 0;padding:14px 18px;border-left:4px solid var(--gold);ba
   <div class="tags"><span class="pill tint">SQL</span><span class="pill tint">PostgreSQL</span><span class="pill tint">Data mining</span></div>
   <h2>FIFA Unleashed: Big Data Management</h2>
   <p class="meta">2023</p>
-  <ul>
-    <li>Cleaned and integrated EA FIFA player and club data in PostgreSQL, removing incomplete records and enforcing integrity through table relationships.</li>
-    <li>Compared relational and document databases and chose relational for its consistency guarantees, which itemset mining needs.</li>
-    <li>Built a level-by-level itemset mining algorithm in Python and SQL that found <b>5,132 player pairs</b> with long shared club tenure, narrowing down to the 7 groups of four teammates who stayed together longest.</li>
-  </ul>
+  <div class="tldr"><div><b>Problem</b>Which players stayed together at a club the longest?</div><div><b>Built</b>A cleaned PostgreSQL database and an itemset mining algorithm</div><div><b>Result</b>5,132 pairs narrowed to 7 groups of four</div></div>
+  <h3>Approach</h3>
+  <div class="grid steps">
+    <div class="mini"><b><i>1</i>Clean</b>Removed incomplete records and linked player and club tables</div>
+    <div class="mini"><b><i>2</i>Choose the database</b>Relational over document, for consistency</div>
+    <div class="mini"><b><i>3</i>Mine</b>Level-by-level itemset mining in Python and SQL</div>
+  </div>
 </article>
 
 <article id="c-sentinelair" data-group="experience">
