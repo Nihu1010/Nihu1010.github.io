@@ -116,7 +116,7 @@ nav .btn{min-height:38px;padding:0 16px;font-size:14px}
 .creds .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(28px,5vw,64px)}
 .certs{list-style:none;margin:0;padding:0}
 .certs li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
-.certs span{color:var(--soft);font-size:14.5px;text-align:right}
+.certs span{color:var(--soft);font-size:14.5px;text-align:right;line-height:1.4;flex:none}
 .skillgroup{margin-bottom:20px}
 .skillgroup h3{font:600 15px Inter,sans-serif;color:var(--plum);margin-bottom:8px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -185,9 +185,12 @@ tr.win td{font-weight:600;background:var(--gold-soft)}
 .dlg-body .tabs button{padding:6px 12px;font-size:13.5px;min-height:34px}
 .dlg-body .tabs button.hl{background:var(--plum);color:#fff;border-color:var(--plum)}
 /* less wordy layouts */
-.tldr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border-radius:12px;overflow:hidden;margin:14px 0 4px}
-.tldr div{background:var(--card);padding:12px 14px;font-size:14.5px;line-height:1.4}
-.tldr b{display:block;font-size:12.5px;color:var(--plum);margin-bottom:3px}
+.tldr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;background:var(--plum);border-radius:14px;overflow:hidden;margin:16px 0 6px;color:#fff}
+.tldr div{padding:16px 18px;font:600 17.5px/1.35 Lora,Georgia,serif;border-left:1px solid rgba(255,255,255,.16)}
+.tldr div:first-child{border-left:0}
+.tldr b{display:block;font:700 23px/1.2 Lora,Georgia,serif;color:var(--gold);margin-bottom:8px}
+.cert-ai{color:var(--plum);font-weight:600;font-size:15px}
+.card .date{font-size:13.5px;color:var(--plum);font-weight:600;margin:-4px 0 8px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:8px 0 12px}
 .mini{background:var(--card);border-radius:12px;padding:13px 15px;font-size:14.5px;line-height:1.45;color:var(--soft)}
 .mini b{display:block;color:var(--ink);font-size:15px;margin-bottom:3px}
@@ -204,7 +207,7 @@ blockquote{margin:6px 0 0;padding:14px 18px;border-left:4px solid var(--gold);ba
 .callout .stat b{color:var(--gold)}
 .callout .stat span{color:#F0E4EE}
 .iconbtn:disabled{opacity:.35;cursor:default}
-@media (max-width:600px){.tldr{grid-template-columns:1fr}}
+@media (max-width:600px){.tldr{grid-template-columns:1fr}.tldr div{border-left:0;border-top:1px solid rgba(255,255,255,.16)}.tldr div:first-child{border-top:0}}
 
 @media (max-width:860px){
   .hero .wrap,.about .wrap,.creds .wrap{grid-template-columns:1fr}
@@ -276,7 +279,7 @@ blockquote{margin:6px 0 0;padding:14px 18px;border-left:4px solid var(--gold);ba
         <li>
           <h4>MS, Computer Science</h4>
           <div class="when">May 2027</div>
-          <div class="where">Rochester Institute of Technology<br>Advanced Certificate in Artificial Intelligence</div>
+          <div class="where">Rochester Institute of Technology</div><div class="cert-ai">Advanced Certificate in Artificial Intelligence</div>
           <ul class="sub-tl">
             <li><b>Jan to May 2027: Capstone semester</b>MS capstone project. Available to start full-time from January 2027.</li>
             <li><b>May 2027: Graduation</b>Also open to roles starting after graduation.</li>
@@ -288,7 +291,7 @@ blockquote{margin:6px 0 0;padding:14px 18px;border-left:4px solid var(--gold);ba
           <div class="where">Rochester Institute of Technology · GPA 3.58</div>
         </li>
         <li>
-          <h4>BTech, Computer Science and Engineering</h4>
+          <h4>BTech, Computer Science Engineering</h4>
           <div class="when">2022</div>
           <div class="where">NIT Surat, India</div>
         </li>
@@ -348,16 +351,16 @@ blockquote{margin:6px 0 0;padding:14px 18px;border-left:4px solid var(--gold);ba
         <div class="actions"><button class="linkbtn" data-open="agent-mesh">Read the full case study</button><a href="https://autonomous-cloud-governance.vercel.app/" target="_blank" rel="noopener">See the demo and paper</a></div>
       </article>
       <article class="card">
-        <div class="tags"><span class="pill tint">Strategy</span><span class="pill tint">Go-to-market</span></div>
-        <h3>Viomerse: go-to-market strategy for an XR surgical training platform</h3>
-        <p>Market research, competitor benchmarking and a weighted segment-scoring model that produced a 6-part go-to-market plan.</p>
-        <div class="actions"><button class="linkbtn" data-open="viomerse">Read the full case study</button></div>
-      </article>
-      <article class="card">
         <div class="tags"><span class="pill tint">AI evaluation</span><span class="pill tint">Research</span></div>
         <h3>Which AI model summarizes best?</h3>
         <p>A controlled comparison of BART, PEGASUS and T5Gemma, plus a failure analysis showing that fluent summaries can still pick the wrong facts.</p>
         <div class="actions"><button class="linkbtn" data-open="summarization">Read the full case study</button></div>
+      </article>
+      <article class="card">
+        <div class="tags"><span class="pill tint">Strategy</span><span class="pill tint">Go-to-market</span></div>
+        <h3>Viomerse: go-to-market strategy for an XR surgical training platform</h3>
+        <p>Market research, competitor benchmarking and a weighted segment-scoring model that produced a 6-part go-to-market plan.</p>
+        <div class="actions"><button class="linkbtn" data-open="viomerse">Read the full case study</button></div>
       </article>
     </div>
 
@@ -396,11 +399,11 @@ blockquote{margin:6px 0 0;padding:14px 18px;border-left:4px solid var(--gold);ba
     <div>
       <h2 id="cr-h">Certifications</h2>
       <ul class="certs">
-        <li>Evaluating AI Agents <span>DeepLearning.AI</span></li>
-        <li>Building and Evaluating Advanced RAG <span>DeepLearning.AI</span></li>
-        <li>McKinsey Forward Program <span>Jul 2025</span></li>
-        <li>NSF I-Corps <span>Interior Northeast Hub (Cornell)</span></li>
-        <li>Bernard Kozel StartUP Program <span>RIT, 2026</span></li>
+        <li>Building and Evaluating Advanced RAG <span>DeepLearning.AI<br>2026</span></li>
+        <li>Evaluating AI Agents <span>DeepLearning.AI<br>2026</span></li>
+        <li>NSF I-Corps, Interior Northeast Hub <span>Cornell University<br>2026</span></li>
+        <li>Bernard Kozel StartUP Program <span>RIT<br>2026</span></li>
+        <li>McKinsey Forward Program <span>McKinsey &amp; Company<br>2025</span></li>
       </ul>
     </div>
     <div>
@@ -530,33 +533,6 @@ blockquote{margin:6px 0 0;padding:14px 18px;border-left:4px solid var(--gold);ba
   <p class="credit">Co-built with Siddharth Bhople for CSCI 750 (Cloud Computing), RIT.</p>
 </article>
 
-<article id="c-viomerse" data-group="projects">
-  <div class="tags"><span class="pill tint">Strategy</span><span class="pill tint">Go-to-market</span></div>
-  <h2>Viomerse: go-to-market for an XR surgical training platform</h2>
-  <p class="meta">Graduate consulting project, Jan to May 2025.</p>
-  <div class="tldr"><div><b>Problem</b>A new XR training platform needed market traction</div><div><b>Built</b>Market research, competitor benchmarks, segment scoring</div><div><b>Result</b>A 6-part go-to-market plan with a timeline</div></div>
-  <h3>Context</h3>
-  <p>Viomerse makes VioVision XR, an extended-reality system for remote surgical training. We set out to find how it could gain traction, prove product-market fit, and win over surgical educators.</p>
-  <h3>Approach</h3>
-  <div class="grid steps">
-    <div class="mini"><i>1</i><b>Discovery</b>Sessions with Viomerse leadership</div>
-    <div class="mini"><i>2</i><b>Market research</b>Structure, life cycle and trends</div>
-    <div class="mini"><i>3</i><b>Strategy</b>Rank opportunities, build the plan</div>
-  </div>
-  <h3>Findings</h3>
-  <div class="grid">
-    <div class="mini"><b>Growth stage</b>XR surgical training has moved past its early stage, so now is the time to build share</div>
-    <div class="mini"><b>7 competitors</b>Benchmarked and grouped by product performance and service</div>
-    <div class="mini"><b>5 segments scored</b>On size, growth, profit, competition, entry barriers and timing</div>
-    <div class="mini"><b>Best fit</b>Teaching hospitals and surgical training centers</div>
-  </div>
-  <h3>Plan</h3>
-  <div class="chips"><span>Hospital pilots and pricing tiers</span><span>Digital engagement</span><span>AI onboarding and haptics roadmap</span><span>Convert existing customers</span><span>Partnerships and webinars</span><span>HIPAA and FDA compliance</span></div>
-  <h3>My part</h3>
-  <p>Led the life cycle analysis and segment scoring, co-led competitor benchmarking, and contributed to trend analysis.</p>
-  <p class="credit">Team project with Dhwani Doshi and Philip Aaron, RIT.</p>
-</article>
-
 <article id="c-summarization" data-group="projects">
   <div class="tags"><span class="pill tint">AI evaluation</span><span class="pill tint">Research</span></div>
   <h2>Which AI model summarizes best?</h2>
@@ -586,6 +562,33 @@ blockquote{margin:6px 0 0;padding:14px 18px;border-left:4px solid var(--gold);ba
   <h3>Next</h3>
   <div class="chips"><span>Train longer, test bigger</span><span>Compare public fine-tuned versions</span><span>Test summary length settings</span></div>
   <p class="credit">Team project with Sterling Alexander and Chris Obando for CSCI 739, RIT.</p>
+</article>
+
+<article id="c-viomerse" data-group="projects">
+  <div class="tags"><span class="pill tint">Strategy</span><span class="pill tint">Go-to-market</span></div>
+  <h2>Viomerse: go-to-market for an XR surgical training platform</h2>
+  <p class="meta">Graduate consulting project, Jan to May 2025.</p>
+  <div class="tldr"><div><b>Problem</b>A new XR training platform needed market traction</div><div><b>Built</b>Market research, competitor benchmarks, segment scoring</div><div><b>Result</b>A 6-part go-to-market plan with a timeline</div></div>
+  <h3>Context</h3>
+  <p>Viomerse makes VioVision XR, an extended-reality system for remote surgical training. We set out to find how it could gain traction, prove product-market fit, and win over surgical educators.</p>
+  <h3>Approach</h3>
+  <div class="grid steps">
+    <div class="mini"><i>1</i><b>Discovery</b>Sessions with Viomerse leadership</div>
+    <div class="mini"><i>2</i><b>Market research</b>Structure, life cycle and trends</div>
+    <div class="mini"><i>3</i><b>Strategy</b>Rank opportunities, build the plan</div>
+  </div>
+  <h3>Findings</h3>
+  <div class="grid">
+    <div class="mini"><b>Growth stage</b>XR surgical training has moved past its early stage, so now is the time to build share</div>
+    <div class="mini"><b>7 competitors</b>Benchmarked and grouped by product performance and service</div>
+    <div class="mini"><b>5 segments scored</b>On size, growth, profit, competition, entry barriers and timing</div>
+    <div class="mini"><b>Best fit</b>Teaching hospitals and surgical training centers</div>
+  </div>
+  <h3>Plan</h3>
+  <div class="chips"><span>Hospital pilots and pricing tiers</span><span>Digital engagement</span><span>AI onboarding and haptics roadmap</span><span>Convert existing customers</span><span>Partnerships and webinars</span><span>HIPAA and FDA compliance</span></div>
+  <h3>My part</h3>
+  <p>Led the life cycle analysis and segment scoring, co-led competitor benchmarking, and contributed to trend analysis.</p>
+  <p class="credit">Team project with Dhwani Doshi and Philip Aaron, RIT.</p>
 </article>
 
 <article id="c-mapreduce" data-group="projects">
